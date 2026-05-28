@@ -1,0 +1,10 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* We removed the old text-brand-light and bg-brand-dark here */
+  html {
+    scroll-behavior: smooth;
+  }
+}
