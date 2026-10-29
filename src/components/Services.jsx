@@ -238,6 +238,7 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Navbar from './Navbar';
+import Breadcrumbs from './Breadcrumbs';
 
 // Swiper Styles
 import 'swiper/css';
@@ -341,91 +342,94 @@ const Services = () => {
   const [selectedService, setSelectedService] = useState(null);
 
   return (
-    <div className="bg-brand-ivory min-h-screen pt-32 pb-24 font-sans relative overflow-x-hidden selection:bg-zinc-900 selection:text-white">
+    <div className="bg-brand-ivory min-h-screen pt-24 sm:pt-32 pb-16 sm:pb-24 font-sans relative overflow-x-hidden selection:bg-zinc-900 selection:text-white">
       
       <Navbar />
 
       {/* --- HEADER --- */}
-      <div className="max-w-7xl mx-auto px-6 mb-8 text-center lg:text-left relative z-10">
-        <div className="inline-block border-l-4 border-[#C82021] pl-6 mb-6">
-          <h2 className="text-[11px] font-black uppercase tracking-[0.4em] text-[#C82021] mb-3">Service Ecosystem</h2>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-zinc-900 tracking-tight leading-[1.1] max-w-4xl">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 mb-6 sm:mb-8 text-left relative z-10">
+        <Breadcrumbs className="mb-6 justify-start" />
+        <div className="inline-block border-l-4 border-[#C82021] pl-4 sm:pl-6 mb-4 sm:mb-6">
+          <h2 className="text-[10px] sm:text-[11px] font-black uppercase tracking-[0.4em] text-[#C82021] mb-2 sm:mb-3">Service Ecosystem</h2>
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black text-zinc-900 tracking-tight leading-[1.1] max-w-4xl">
             Services built for <br className="hidden md:block"/> 
             <span className="text-[#C82021]">clarity and scale.</span>
           </h1>
         </div>
-        <p className="text-lg md:text-xl text-zinc-600 font-medium font-body leading-relaxed max-w-3xl lg:ml-7 mt-4 mb-8">
+        <p className="text-base sm:text-lg md:text-xl text-zinc-600 font-medium font-body leading-relaxed max-w-3xl lg:ml-7 mt-2 sm:mt-4 mb-6 sm:mb-8">
           We design systems, not just services. TATTVAM combines strategy, digital execution, and automation into one connected growth system.
         </p>
         <div className="lg:ml-7 flex flex-wrap gap-4 justify-center lg:justify-start">
-          <Link to="/contact" className="inline-flex items-center px-8 py-4 bg-zinc-900 text-white font-bold text-sm uppercase tracking-widest rounded-full hover:bg-[#C82021] transition-colors shadow-xl hover:scale-105 active:scale-95 group duration-300">
-            Book a Strategy Call <ArrowRight className="ml-3 w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
+          <Link to="/contact" className="inline-flex items-center px-6 sm:px-8 py-3.5 sm:py-4 bg-zinc-900 text-white font-bold text-xs sm:text-sm uppercase tracking-widest rounded-full hover:bg-[#C82021] transition-colors shadow-xl hover:scale-105 active:scale-95 group duration-300">
+            Book a Strategy Call <ArrowRight className="ml-2 sm:ml-3 w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
           </Link>
         </div>
       </div>
 
       {/* --- HORIZONTAL SLIDER WRAPPER --- */}
-      {/* 🔥 Increased top margin from mt-8 to mt-24 to prevent button overlap */}
-      <div className="w-full relative mt-24 z-10">
+      <div className="w-full relative mt-12 sm:mt-20 z-10 px-4 sm:px-6 lg:px-12 max-w-[1400px] mx-auto">
         
         <Swiper
           grabCursor={true}
           centeredSlides={false}
           loop={false}
           speed={600}
-          spaceBetween={40} 
+          spaceBetween={20} 
           slidesPerView={'auto'} 
+          breakpoints={{
+            640: { spaceBetween: 28 },
+            1024: { spaceBetween: 32 }
+          }}
           navigation={{ nextEl: '.next-btn-static', prevEl: '.prev-btn-static' }}
           modules={[Navigation, Autoplay]}
-          /* 🔥 pt-24 provides internal padding so the pop-out image fits inside the Swiper container */
-          className="w-full !overflow-visible pt-24 pb-4 px-6 lg:px-12 max-w-[1400px]" 
+          className="w-full !overflow-visible pt-16 sm:pt-24 pb-4" 
         >
           {servicesData.map((service, index) => (
             <SwiperSlide 
               key={index} 
-              style={{ width: '360px' }} 
+              style={{ width: 'min(310px, 80vw)' }} 
               className="shrink-0" 
             >
-              {/* RESTORED POP-OUT CARD DESIGN (No entrance animations, just standard hover) */}
+              {/* RESTORED POP-OUT CARD DESIGN */}
               <div 
                 onClick={() => setSelectedService(service)}
-                className={`relative w-full h-[400px] md:h-[440px] rounded-[2.5rem] bg-gradient-to-br ${service.color} cursor-pointer shadow-[0_10px_20px_-5px_rgba(0,0,0,0.1)] group flex flex-col justify-end p-8 transition-all duration-300 hover:shadow-[0_20px_40px_-10px_rgba(0,0,0,0.3)] hover:-translate-y-2`}
+                className={`relative w-full h-[350px] sm:h-[400px] md:h-[440px] rounded-[2rem] sm:rounded-[2.5rem] bg-gradient-to-br ${service.color} cursor-pointer shadow-[0_10px_20px_-5px_rgba(0,0,0,0.1)] group flex flex-col justify-end p-5 sm:p-8 transition-all duration-300 hover:shadow-[0_20px_40px_-10px_rgba(0,0,0,0.3)] hover:-translate-y-2`}
               >
-                {/* POP-OUT IMAGE (-top-16 pulls it out of the card) */}
-                <div className="absolute -top-16 left-1/2 -translate-x-1/2 w-[85%] h-[200px] md:h-[220px] z-20 transition-transform duration-300 group-hover:scale-105">
+                {/* POP-OUT IMAGE */}
+                <div className="absolute -top-12 sm:-top-16 left-1/2 -translate-x-1/2 w-[86%] h-[160px] sm:h-[200px] md:h-[220px] z-20 transition-transform duration-300 group-hover:scale-105">
                   <img 
                     src={service.image} 
                     alt={service.title}
-                    className="w-full h-full object-cover rounded-3xl shadow-xl border-[3px] border-white/10 bg-zinc-900 transition-all duration-300"
+                    className="w-full h-full object-cover rounded-2xl sm:rounded-3xl shadow-xl border-[3px] border-white/10 bg-zinc-900 transition-all duration-300"
                   />
                   <div className="absolute inset-0 bg-white/10 blur-xl -z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-3xl"></div>
                 </div>
 
                 {/* CARD CONTENT */}
                 <div className="relative z-10 text-center mt-auto">
-                  <p className="text-[10px] font-black uppercase tracking-[0.3em] text-white/60 mb-3 group-hover:text-white/90 transition-colors duration-300">{service.category}</p>
-                  <h3 className="text-xl md:text-2xl font-black text-white uppercase tracking-tight leading-tight mb-8 line-clamp-2 drop-shadow-md">
+                  <p className="text-[9px] sm:text-[10px] font-black uppercase tracking-[0.3em] text-white/60 mb-2 sm:mb-3 group-hover:text-white/90 transition-colors duration-300">{service.category}</p>
+                  <h3 className="text-lg sm:text-xl md:text-2xl font-black text-white uppercase tracking-tight leading-tight mb-6 sm:mb-8 line-clamp-2 drop-shadow-md">
                     {service.title}
                   </h3>
-                  <div className="w-14 h-14 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center mx-auto border border-white/20 group-hover:bg-white group-hover:text-zinc-900 transition-all duration-300 shadow-xl">
-                    <ArrowRight className="w-6 h-6 text-white group-hover:text-zinc-900 transition-colors duration-300" />
+                  <div className="w-12 h-12 sm:w-14 sm:h-14 bg-white/10 backdrop-blur-md rounded-full flex items-center justify-center mx-auto border border-white/20 group-hover:bg-white group-hover:text-zinc-900 transition-all duration-300 shadow-xl">
+                    <ArrowRight className="w-5 h-5 sm:w-6 sm:h-6 text-white group-hover:text-zinc-900 transition-colors duration-300" />
                   </div>
                 </div>
 
                 {/* MASK / TEXTURE */}
-                <div className="absolute inset-0 opacity-10 pointer-events-none rounded-[2.5rem] bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] group-hover:opacity-20 transition-opacity duration-300"></div>
+                <div className="absolute inset-0 opacity-10 pointer-events-none rounded-[2rem] sm:rounded-[2.5rem] bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] group-hover:opacity-20 transition-opacity duration-300"></div>
               </div>
             </SwiperSlide>
           ))}
         </Swiper>
 
         {/* --- NAVIGATION BUTTONS (BOTTOM CENTER) --- */}
-        <div className="flex justify-center items-center space-x-6 mt-8 pb-12 relative z-30">
-          <button className="prev-btn-static w-14 h-14 bg-white rounded-full border border-zinc-200 flex items-center justify-center text-zinc-900 hover:bg-[#C82021] hover:text-white hover:border-[#C82021] transition-all shadow-sm active:scale-95 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
-            <ChevronLeft className="w-6 h-6" />
+        <div className="flex justify-center items-center space-x-6 mt-6 sm:mt-8 pb-8 sm:pb-12 relative z-30">
+          <button className="prev-btn-static w-12 h-12 sm:w-14 sm:h-14 bg-white rounded-full border border-zinc-200 flex items-center justify-center text-zinc-900 hover:bg-[#C82021] hover:text-white hover:border-[#C82021] transition-all shadow-sm active:scale-95 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+            <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
           </button>
-          <button className="next-btn-static w-14 h-14 bg-white rounded-full border border-zinc-200 flex items-center justify-center text-zinc-900 hover:bg-[#C82021] hover:text-white hover:border-[#C82021] transition-all shadow-sm active:scale-95 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
-            <ChevronRight className="w-6 h-6" />
+          <button className="next-btn-static w-12 h-12 sm:w-14 sm:h-14 bg-white rounded-full border border-zinc-200 flex items-center justify-center text-zinc-900 hover:bg-[#C82021] hover:text-white hover:border-[#C82021] transition-all shadow-sm active:scale-95 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+            <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
           </button>
         </div>
       </div>
@@ -435,45 +439,45 @@ const Services = () => {
         {selectedService && (
           <motion.div 
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] bg-zinc-900/95 backdrop-blur-xl flex items-center justify-center p-4 md:p-8 overflow-y-auto"
+            className="fixed inset-0 z-[100] bg-zinc-900/95 backdrop-blur-xl flex items-center justify-center p-3 sm:p-6 md:p-8 overflow-y-auto"
           >
             <motion.div 
               initial={{ scale: 0.95, opacity: 0, y: 20 }} animate={{ scale: 1, opacity: 1, y: 0 }} exit={{ scale: 0.95, opacity: 0, y: 20 }}
               transition={{ duration: 0.3, ease: "easeOut" }}
-              className="max-w-5xl w-full bg-white rounded-[3rem] overflow-hidden relative shadow-2xl grid grid-cols-1 md:grid-cols-2 my-auto max-h-[90vh] md:max-h-none overflow-y-auto"
+              className="max-w-5xl w-full bg-white rounded-[2rem] sm:rounded-[3rem] overflow-hidden relative shadow-2xl grid grid-cols-1 md:grid-cols-2 my-auto max-h-[90vh] overflow-y-auto"
             >
-              <button onClick={() => setSelectedService(null)} className="absolute top-6 right-6 z-30 w-10 h-10 bg-zinc-900 text-white rounded-full flex items-center justify-center hover:bg-[#C82021] hover:rotate-90 transition-all shadow-lg cursor-pointer duration-300">
+              <button onClick={() => setSelectedService(null)} className="absolute top-4 right-4 sm:top-6 sm:right-6 z-30 w-9 h-9 sm:w-10 sm:h-10 bg-zinc-900 text-white rounded-full flex items-center justify-center hover:bg-[#C82021] hover:rotate-90 transition-all shadow-lg cursor-pointer duration-300">
                 <X className="w-5 h-5" />
               </button>
 
-              <div className={`bg-gradient-to-br ${selectedService.color} p-12 items-center justify-center hidden md:flex relative overflow-hidden`}>
+              <div className={`bg-gradient-to-br ${selectedService.color} p-8 sm:p-12 items-center justify-center hidden md:flex relative overflow-hidden`}>
                 <div className="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
                 <img src={selectedService.image} className="w-full aspect-square object-cover rounded-3xl shadow-2xl rotate-3 relative z-10" alt={selectedService.title} />
               </div>
 
-              <div className="p-8 md:p-12 flex flex-col justify-center bg-white relative z-10">
-                <span className="text-[10px] font-black uppercase tracking-[0.4em] text-[#C82021] mb-3 block">{selectedService.category}</span>
-                <h3 className="text-3xl md:text-4xl font-black text-zinc-900 uppercase mb-4 leading-none tracking-tighter">{selectedService.title}</h3>
-                <p className="text-zinc-500 font-medium mb-8 leading-relaxed text-sm md:text-base border-b border-zinc-100 pb-8">{selectedService.desc}</p>
+              <div className="p-6 sm:p-8 md:p-12 flex flex-col justify-center bg-white relative z-10">
+                <span className="text-[10px] font-black uppercase tracking-[0.4em] text-[#C82021] mb-2 sm:mb-3 block">{selectedService.category}</span>
+                <h3 className="text-2xl sm:text-3xl md:text-4xl font-black text-zinc-900 uppercase mb-3 sm:mb-4 leading-none tracking-tighter">{selectedService.title}</h3>
+                <p className="text-zinc-500 font-medium mb-6 sm:mb-8 leading-relaxed text-xs sm:text-sm md:text-base border-b border-zinc-100 pb-6 sm:pb-8">{selectedService.desc}</p>
                 
                 <div className="space-y-4">
-                  <p className="text-[11px] font-black uppercase tracking-widest text-zinc-400 mb-4">Core Deliverables</p>
+                  <p className="text-[10px] sm:text-[11px] font-black uppercase tracking-widest text-zinc-400 mb-3 sm:mb-4">Core Deliverables</p>
                   
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4 sm:gap-y-6">
                     {selectedService.subcategories.map((sub, i) => (
                       <div key={i} className="flex items-start space-x-3 text-left">
                         <div className="w-2 h-2 rounded-full bg-[#C82021] mt-1.5 shrink-0 shadow-sm"></div>
                         <div>
-                          <h4 className="font-bold text-zinc-900 text-sm md:text-[13px] uppercase tracking-wide mb-1 leading-snug">{sub.name}</h4>
-                          <p className="text-[11px] md:text-xs text-zinc-500 font-medium leading-relaxed">{sub.detail}</p>
+                          <h4 className="font-bold text-zinc-900 text-xs sm:text-sm md:text-[13px] uppercase tracking-wide mb-1 leading-snug">{sub.name}</h4>
+                          <p className="text-[10px] sm:text-[11px] md:text-xs text-zinc-500 font-medium leading-relaxed">{sub.detail}</p>
                         </div>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                <div className="mt-10 pt-8 border-t border-zinc-100">
-                   <Link to="/contact" onClick={() => setSelectedService(null)} className="w-max inline-flex items-center text-sm font-bold text-zinc-900 border-b-2 border-[#C82021] pb-1 hover:text-[#C82021] transition-colors duration-300">
+                <div className="mt-8 sm:mt-10 pt-6 sm:pt-8 border-t border-zinc-100">
+                   <Link to="/contact" onClick={() => setSelectedService(null)} className="w-max inline-flex items-center text-xs sm:text-sm font-bold text-zinc-900 border-b-2 border-[#C82021] pb-1 hover:text-[#C82021] transition-colors duration-300">
                      Discuss this service <ArrowRight className="ml-2 w-4 h-4" />
                    </Link>
                 </div>

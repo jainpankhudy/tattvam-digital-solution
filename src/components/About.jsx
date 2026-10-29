@@ -636,6 +636,7 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Navbar from './Navbar';
+import Breadcrumbs from './Breadcrumbs';
 
 const About = () => {
   const { scrollYProgress } = useScroll();
@@ -681,10 +682,11 @@ const About = () => {
 
       <Navbar />
 
-      <main className="relative z-10 pt-44">
+      <main className="relative z-10 pt-28 sm:pt-36">
 
         {/* 1. HERO SECTION */}
-        <section className="px-6 lg:px-12 max-w-[1440px] mx-auto text-center mb-40">
+        <section className="px-4 sm:px-6 lg:px-12 max-w-[1440px] mx-auto text-left mb-12 sm:mb-16 md:mb-24">
+          <Breadcrumbs className="justify-start mb-6" />
           <motion.div
             initial="hidden" animate="visible" variants={containerReveal}
             className="flex flex-col items-center"
@@ -696,7 +698,7 @@ const About = () => {
 
             <motion.h1
               variants={itemReveal}
-              className="text-5xl md:text-7xl lg:text-[5.5rem] font-bold tracking-tight leading-[1] text-zinc-900 mb-12"
+              className="text-3xl sm:text-5xl md:text-7xl lg:text-[5.5rem] font-bold tracking-tight leading-[1.1] sm:leading-[1] text-zinc-900 mb-8 sm:mb-12 text-center"
             >
               TATTVAM means <br />
               <span className="relative inline-block text-[#C82021]">
@@ -709,16 +711,16 @@ const About = () => {
 
             <motion.p
               variants={itemReveal}
-              className="text-xl md:text-2xl text-zinc-500 font-medium leading-relaxed max-w-3xl mx-auto mb-12"
+              className="text-base sm:text-xl md:text-2xl text-zinc-500 font-medium leading-relaxed max-w-3xl mx-auto mb-8 sm:mb-12 text-center"
             >
               A strategic growth partner for brands, institutions, and creators seeking <span className="text-zinc-900 font-semibold">authentic positioning</span> and systems for long-term scale.
             </motion.p>
 
-            <motion.div variants={itemReveal} className="flex flex-wrap items-center justify-center gap-6">
-              <Link to="/contact" className="px-10 py-5 bg-zinc-900 text-white font-bold text-sm uppercase tracking-widest rounded-full hover:bg-[#C82021] transition-all duration-500 shadow-2xl group flex items-center">
-                Book Strategy <ArrowRight className="ml-3 w-4 h-4 group-hover:translate-x-2 transition-transform" />
+            <motion.div variants={itemReveal} className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
+              <Link to="/contact" className="px-8 sm:px-10 py-4 sm:py-5 bg-zinc-900 text-white font-bold text-xs sm:text-sm uppercase tracking-widest rounded-full hover:bg-[#C82021] transition-all duration-500 shadow-2xl group flex items-center">
+                Book Strategy <ArrowRight className="ml-2 sm:ml-3 w-4 h-4 group-hover:translate-x-2 transition-transform" />
               </Link>
-              <Link to="/contact" className="px-10 py-5 bg-white text-zinc-900 border border-zinc-200 font-bold text-sm uppercase tracking-widest rounded-full hover:border-zinc-900 transition-all duration-500 flex items-center group">
+              <Link to="/contact" className="px-8 sm:px-10 py-4 sm:py-5 bg-white text-zinc-900 border border-zinc-200 font-bold text-xs sm:text-sm uppercase tracking-widest rounded-full hover:border-zinc-900 transition-all duration-500 flex items-center group">
                 Start a Project
               </Link>
             </motion.div>
@@ -727,30 +729,30 @@ const About = () => {
 
 
         {/* 3. WHO & WHY */}
-        <section className="px-6 lg:px-12 max-w-[1440px] mx-auto mb-52">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <section className="px-4 sm:px-6 lg:px-12 max-w-[1440px] mx-auto mb-12 sm:mb-16 md:mb-24">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8">
             <motion.div
               initial={{ opacity: 0, x: -50 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}
-              className="lg:col-span-7 bg-white rounded-[3rem] p-12 md:p-20 shadow-[0_20px_80px_-20px_rgba(0,0,0,0.05)] border border-zinc-100 flex flex-col justify-center relative overflow-hidden group"
+              className="lg:col-span-7 bg-white rounded-[2rem] sm:rounded-[3rem] p-6 sm:p-10 md:p-16 shadow-[0_20px_80px_-20px_rgba(0,0,0,0.05)] border border-zinc-100 flex flex-col justify-center relative overflow-hidden group"
             >
               <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity">
                 <Workflow className="w-40 h-40" />
               </div>
-              <span className="text-[10px] font-black uppercase tracking-[0.4em] text-[#C82021] mb-6 block">WHO WE ARE</span>
-              <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-8 leading-tight">A clarity-driven digital ecosystem builder.</h2>
-              <p className="text-zinc-500 text-xl leading-relaxed max-w-2xl">
+              <span className="text-[10px] font-black uppercase tracking-[0.4em] text-[#C82021] mb-3 sm:mb-4 block">WHO WE ARE</span>
+              <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-4 sm:mb-6 leading-tight">A clarity-driven digital ecosystem builder.</h2>
+              <p className="text-zinc-500 text-base sm:text-lg leading-relaxed max-w-2xl">
                 TATTVAM is a strategic growth partner and not a traditional agency. We build complete digital ecosystems by merging <span className="text-zinc-900 font-bold">strategy, branding, technology, and automation</span> to drive trust, consistency, and scalable growth.
               </p>
             </motion.div>
 
             <motion.div
               initial={{ opacity: 0, x: 50 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}
-              className="lg:col-span-5 bg-zinc-900 text-white rounded-[3rem] p-12 md:p-16 flex flex-col justify-center relative overflow-hidden group shadow-2xl"
+              className="lg:col-span-5 bg-zinc-900 text-white rounded-[2rem] sm:rounded-[3rem] p-6 sm:p-10 md:p-14 flex flex-col justify-center relative overflow-hidden group shadow-2xl"
             >
               <div className="absolute bottom-0 right-0 w-64 h-64 bg-[#C82021] blur-[120px] opacity-20 group-hover:opacity-40 transition-opacity" />
-              <span className="text-[10px] font-black uppercase tracking-[0.4em] text-[#C82021] mb-6 block">WHY TATTVAM EXISTS?</span>
-              <h2 className="text-4xl font-bold tracking-tight mb-6">The problem we solve</h2>
-              <p className="text-zinc-400 text-lg leading-relaxed relative z-10">
+              <span className="text-[10px] font-black uppercase tracking-[0.4em] text-[#C82021] mb-3 sm:mb-4 block">WHY TATTVAM EXISTS?</span>
+              <h2 className="text-2xl sm:text-4xl font-bold tracking-tight mb-4 sm:mb-6">The problem we solve</h2>
+              <p className="text-zinc-400 text-base sm:text-lg leading-relaxed relative z-10">
                 Most brands are active but ineffective , with inconsistent growth due to <span className="text-white">fragmented efforts</span>. TATTVAM brings structure to brand growth by eliminating this fragmentation.
               </p>
             </motion.div>
@@ -758,54 +760,59 @@ const About = () => {
         </section>
 
         {/* 4. MISSION & VISION */}
-        <section className="px-6 lg:px-12 max-w-[1440px] mx-auto mb-52 grid grid-cols-1 md:grid-cols-2 gap-8">
+        <section className="px-4 sm:px-6 lg:px-12 max-w-[1440px] mx-auto mb-12 sm:mb-16 md:mb-24 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
           <motion.div
             whileHover={{ y: -10 }}
-            className="p-1 border border-zinc-200/60 rounded-[3.5rem] bg-gradient-to-br from-zinc-100 to-white shadow-xl"
+            className="p-1 border border-zinc-200/60 rounded-[2.2rem] sm:rounded-[3.5rem] bg-gradient-to-br from-zinc-100 to-white shadow-xl"
           >
-            <div className="bg-white h-full rounded-[3.2rem] p-12 md:p-16 flex flex-col items-center text-center">
-              <div className="w-20 h-20 bg-zinc-900 text-white rounded-3xl flex items-center justify-center mb-10 rotate-3 shadow-lg">
-                <Target className="w-10 h-10" />
+            <div className="bg-white h-full rounded-[2rem] sm:rounded-[3.2rem] p-6 sm:p-10 md:p-12 flex flex-col items-center text-center">
+              <div className="w-14 h-14 sm:w-18 sm:h-18 bg-zinc-900 text-white rounded-2xl sm:rounded-3xl flex items-center justify-center mb-5 sm:mb-8 rotate-3 shadow-lg shrink-0">
+                <Target className="w-7 h-7 sm:w-9 sm:h-9" />
               </div>
-              <h3 className="text-3xl font-bold mb-6 tracking-tight">Mission</h3>
-              <p className="text-zinc-500 text-xl font-medium leading-relaxed">
-                To build brands that are not just seen, but trusted, remembered, and scaled through <span className="text-zinc-900 font-bold">clarity, systems, and intelligent execution.</span>.
+              <h3 className="text-2xl sm:text-3xl font-bold mb-3 sm:mb-4 tracking-tight">Mission</h3>
+              <p className="text-zinc-500 text-base sm:text-lg font-medium leading-relaxed">
+                To build brands that are not just seen, but trusted, remembered, and scaled through <span className="text-zinc-900 font-bold">clarity, systems, and intelligent execution.</span>
               </p>
             </div>
           </motion.div>
 
           <motion.div
             whileHover={{ y: -10 }}
-            className="p-1 border border-zinc-200/60 rounded-[3.5rem] bg-gradient-to-br from-zinc-100 to-white shadow-xl"
+            className="p-1 border border-zinc-200/60 rounded-[2.2rem] sm:rounded-[3.5rem] bg-gradient-to-br from-zinc-100 to-white shadow-xl"
           >
-            <div className="bg-white h-full rounded-[3.2rem] p-12 md:p-16 flex flex-col items-center text-center">
-              <div className="w-20 h-20 bg-[#C82021] text-white rounded-3xl flex items-center justify-center mb-10 -rotate-3 shadow-lg">
-                <Eye className="w-10 h-10" />
+            <div className="bg-white h-full rounded-[2rem] sm:rounded-[3.2rem] p-6 sm:p-10 md:p-12 flex flex-col items-center text-center">
+              <div className="w-14 h-14 sm:w-18 sm:h-18 bg-[#C82021] text-white rounded-2xl sm:rounded-3xl flex items-center justify-center mb-5 sm:mb-8 -rotate-3 shadow-lg shrink-0">
+                <Eye className="w-7 h-7 sm:w-9 sm:h-9" />
               </div>
-              <h3 className="text-3xl font-bold mb-6 tracking-tight">Vision</h3>
-              <p className="text-zinc-500 text-xl font-medium leading-relaxed">
+              <h3 className="text-2xl sm:text-3xl font-bold mb-3 sm:mb-4 tracking-tight">Vision</h3>
+              <p className="text-zinc-500 text-base sm:text-lg font-medium leading-relaxed">
                 To become India’s most respected <span className="text-zinc-900 font-bold">conscious marketing agency</span> where brands grow with clarity, authenticity, and long-term impact.
               </p>
             </div>
           </motion.div>
         </section>
 
-        {/* 🔥 5. THE 5 C'S (NEW GRID LAYOUT) */}
-        <section className="px-6 lg:px-12 max-w-[1440px] mx-auto mb-52">
-          <div className="text-center mb-20">
+        {/* 🔥 5. THE 5 C'S (Mobile Horizontal Scrollable) */}
+        <section className="px-4 sm:px-6 lg:px-12 max-w-[1440px] mx-auto mb-12 sm:mb-16 md:mb-24">
+          <div className="text-center mb-8 sm:mb-14">
             <motion.span
               initial={{ opacity: 0 }} whileInView={{ opacity: 1 }}
-              className="text-[10px] font-black uppercase tracking-[0.4em] text-[#C82021] mb-4 block"
+              className="text-[10px] font-black uppercase tracking-[0.4em] text-[#C82021] mb-2 sm:mb-3 block"
             >
               Core Principles
             </motion.span>
             <motion.h2
               initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
-              className="text-5xl md:text-6xl font-bold tracking-tight mb-4"
+              className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight mb-4"
             >
               The 5 C's of Essence
             </motion.h2>
-            <div className="w-24 h-1.5 bg-[#C82021] mx-auto rounded-full" />
+            <div className="w-20 sm:w-24 h-1.5 bg-[#C82021] mx-auto rounded-full" />
+          </div>
+
+          <div className="flex md:hidden items-center justify-end gap-1 text-[10px] font-bold text-zinc-400 uppercase tracking-widest mb-3 pr-1">
+            <span>Swipe horizontal</span>
+            <ArrowRight className="w-3.5 h-3.5 text-[#C82021]" />
           </div>
 
           <motion.div
@@ -813,30 +820,30 @@ const About = () => {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
-            className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6"
+            className="flex md:grid overflow-x-auto md:overflow-visible gap-4 sm:gap-6 snap-x snap-mandatory scrollbar-none pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 md:grid-cols-3 lg:grid-cols-5"
           >
             {coreValues.map((val, idx) => (
               <motion.div
                 key={idx}
                 variants={itemReveal}
                 whileHover={{ y: -10, transition: { duration: 0.3 } }}
-                className={`bg-white border border-zinc-100 rounded-[2.5rem] p-8 flex flex-col items-center text-center shadow-[0_10px_40px_-15px_rgba(0,0,0,0.05)] relative overflow-hidden group`}
+                className="flex-none w-[75vw] sm:w-[280px] md:w-auto snap-center bg-white border border-zinc-100 rounded-[2rem] sm:rounded-[2.5rem] p-6 sm:p-8 flex flex-col items-center text-center shadow-[0_10px_40px_-15px_rgba(0,0,0,0.05)] relative overflow-hidden group"
               >
                 {/* Gradient Background Decoration */}
                 <div className={`absolute inset-0 bg-gradient-to-b ${val.color} opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
 
                 <div
-                  className="w-16 h-16 rounded-2xl flex items-center justify-center mb-6 relative z-10 shadow-sm"
+                  className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center mb-4 sm:mb-6 relative z-10 shadow-sm"
                   style={{ backgroundColor: `${val.iconColor}10` }}
                 >
-                  <val.icon className="w-8 h-8" style={{ color: val.iconColor }} />
+                  <val.icon className="w-7 h-7 sm:w-8 sm:h-8" style={{ color: val.iconColor }} />
                 </div>
 
-                <h3 className="text-2xl font-bold tracking-tight mb-3 relative z-10">{val.title}</h3>
-                <p className="text-zinc-500 text-sm font-medium leading-relaxed relative z-10">{val.tag}</p>
+                <h3 className="text-xl sm:text-2xl font-bold tracking-tight mb-2 sm:mb-3 relative z-10">{val.title}</h3>
+                <p className="text-zinc-500 text-xs sm:text-sm font-medium leading-relaxed relative z-10">{val.tag}</p>
 
                 {/* Corner Accent */}
-                <div className="absolute top-4 right-4 text-[10px] font-black text-zinc-200 group-hover:text-[#C82021]/20 transition-colors">0{idx + 1}</div>
+                <div className="absolute top-4 right-4 text-[10px] font-black text-zinc-300 group-hover:text-[#C82021]/30 transition-colors">0{idx + 1}</div>
               </motion.div>
             ))}
           </motion.div>
@@ -844,27 +851,27 @@ const About = () => {
 
 
         {/* 6. FOUNDER STORY */}
-        <section className="px-6 lg:px-12 max-w-[1440px] mx-auto mb-52">
-          <div className="bg-zinc-950 text-white rounded-[4rem] p-12 md:p-24 relative overflow-hidden shadow-2xl">
+        <section className="px-4 sm:px-6 lg:px-12 max-w-[1440px] mx-auto mb-12 sm:mb-16 md:mb-24">
+          <div className="bg-zinc-950 text-white rounded-[2rem] sm:rounded-[4rem] p-6 sm:p-12 md:p-20 relative overflow-hidden shadow-2xl">
             <motion.div
               animate={{ scale: [1, 1.2, 1], opacity: [0.1, 0.2, 0.1] }}
               transition={{ duration: 8, repeat: Infinity }}
               className="absolute -top-40 -right-40 w-[60rem] h-[60rem] bg-[#C82021] rounded-full blur-[160px]"
             />
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center relative z-10">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center relative z-10">
               <div>
-                <Quote className="w-16 h-16 text-[#C82021] mb-10" />
-                <h2 className="text-5xl md:text-7xl font-bold tracking-tight leading-[1.1] mb-8">
+                <Quote className="w-10 h-10 sm:w-14 sm:h-14 text-[#C82021] mb-4 sm:mb-8" />
+                <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.1] mb-4 sm:mb-6">
                   The gap <br /> <span className="text-[#C82021]">we saw.</span>
                 </h2>
               </div>
-              <div className="space-y-8">
-                <p className="text-zinc-400 text-xl leading-relaxed">
+              <div className="space-y-4 sm:space-y-6">
+                <p className="text-zinc-400 text-base sm:text-lg leading-relaxed">
                   TATTVAM was founded on the insight that companies often invest in marketing without first building brand clarity, leading to weak positioning, inconsistent communication, and fragmented experiences.
                 </p>
-                <div className="p-8 border-l-4 border-[#C82021] bg-white/5 rounded-2xl">
-                  <p className="text-2xl font-medium leading-snug">
+                <div className="p-5 sm:p-7 border-l-4 border-[#C82021] bg-white/5 rounded-2xl">
+                  <p className="text-base sm:text-xl font-medium leading-snug">
                     "Brands fail due to a lack of positioning, coherence, and a system connecting identity, communication, technology, and growth, not a lack of effort."
                   </p>
                 </div>
@@ -873,33 +880,39 @@ const About = () => {
           </div>
         </section>
 
-        {/* 7. WHAT MAKES US DIFFERENT (ADDED BACK) */}
-        <section className="px-6 lg:px-12 max-w-[1440px] mx-auto mb-52">
-          <div className="text-center max-w-4xl mx-auto mb-16">
-            <span className="text-[10px] font-black uppercase tracking-[0.4em] text-[#C82021] block mb-4">WHAT MAKES US DIFFERENT</span>
-            <h2 className="text-5xl md:text-6xl font-bold tracking-tight mb-8 leading-tight italic">Not services. Systems. Speed with structure.</h2>
-            <p className="text-zinc-500 text-xl leading-relaxed">TATTVAM designs integrated digital ecosystems where strategy, storytelling, websites, and automation work as a single system, unlike isolated marketing tasks.</p>
+        {/* 7. WHAT MAKES US DIFFERENT */}
+        <section className="px-4 sm:px-6 lg:px-12 max-w-[1440px] mx-auto mb-12 sm:mb-16 md:mb-24">
+          <div className="text-center max-w-4xl mx-auto mb-8 sm:mb-14">
+            <span className="text-[10px] font-black uppercase tracking-[0.4em] text-[#C82021] block mb-2 sm:mb-3">WHAT MAKES US DIFFERENT</span>
+            <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight mb-4 sm:mb-6 leading-tight italic">Not services. Systems. Speed with structure.</h2>
+            <p className="text-zinc-500 text-base sm:text-lg leading-relaxed">TATTVAM designs integrated digital ecosystems where strategy, storytelling, websites, and automation work as a single system, unlike isolated marketing tasks.</p>
           </div>
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="bg-zinc-900 text-white rounded-[3rem] p-12 md:p-16 flex flex-col lg:flex-row items-center gap-12"
+            className="bg-zinc-900 text-white rounded-[2rem] sm:rounded-[3rem] p-6 sm:p-10 md:p-14 flex flex-col lg:flex-row items-center gap-6 lg:gap-12"
           >
-            <div className="lg:w-1/3 text-[8rem] md:text-[11rem] font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-br from-white to-zinc-600">48h</div>
+            <div className="lg:w-1/3 text-6xl sm:text-8xl md:text-[10rem] font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-br from-white to-zinc-600">48h</div>
             <div className="lg:w-2/3">
-              <h3 className="text-3xl font-bold mb-6">Execution Precision</h3>
-              <p className="text-zinc-400 text-xl border-l-4 border-[#C82021] pl-6 py-2 leading-relaxed">We focus on clarity-first execution with speed, able to design and launch a complete, conversion-focused website within 48 hours. This speed comes from a clear system, defined process, and execution precision, not by cutting corners.</p>
+              <h3 className="text-2xl sm:text-3xl font-bold mb-3 sm:mb-4">Execution Precision</h3>
+              <p className="text-zinc-400 text-base sm:text-lg border-l-4 border-[#C82021] pl-4 sm:pl-6 py-2 leading-relaxed">We focus on clarity-first execution with speed, able to design and launch a complete, conversion-focused website within 48 hours. This speed comes from a clear system, defined process, and execution precision, not by cutting corners.</p>
             </div>
           </motion.div>
         </section>
 
 
-        {/* 8. APPROACH */}
-        <section className="px-6 lg:px-12 max-w-[1440px] mx-auto mb-52 text-center">
-          <span className="text-[10px] font-black uppercase tracking-[0.4em] text-[#C82021] block mb-4">APPROACH</span>
-          <h2 className="text-5xl md:text-6xl font-bold tracking-tight mb-20">How we build</h2>
-          <div className="flex flex-wrap justify-center gap-6">
+        {/* 8. APPROACH (How we build - Mobile Horizontal Scrollable) */}
+        <section className="px-4 sm:px-6 lg:px-12 max-w-[1440px] mx-auto mb-12 sm:mb-16 md:mb-24 text-center">
+          <span className="text-[10px] font-black uppercase tracking-[0.4em] text-[#C82021] block mb-2 sm:mb-3">APPROACH</span>
+          <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight mb-8 sm:mb-14">How we build</h2>
+
+          <div className="flex md:hidden items-center justify-end gap-1 text-[10px] font-bold text-zinc-400 uppercase tracking-widest mb-3 pr-1">
+            <span>Swipe horizontal</span>
+            <ArrowRight className="w-3.5 h-3.5 text-[#C82021]" />
+          </div>
+
+          <div className="flex overflow-x-auto md:overflow-visible md:flex-wrap justify-start md:justify-center gap-4 sm:gap-6 snap-x snap-mandatory scrollbar-none pb-4 -mx-4 px-4 sm:mx-0 sm:px-0">
             {[
               { title: "Strategy", icon: Target, bg: "bg-blue-50" },
               { title: "Identity", icon: MessageSquare, bg: "bg-red-50" },
@@ -910,45 +923,45 @@ const About = () => {
               <motion.div
                 key={idx}
                 whileHover={{ y: -15, scale: 1.05 }}
-                className="flex-1 min-w-[220px] bg-white border border-zinc-100 p-10 rounded-[3rem] shadow-sm hover:shadow-2xl transition-all duration-500 flex flex-col items-center group"
+                className="flex-none w-[60vw] sm:w-[220px] md:flex-1 md:min-w-[170px] snap-center bg-white border border-zinc-100 p-6 sm:p-8 rounded-[2rem] sm:rounded-[2.5rem] shadow-sm hover:shadow-2xl transition-all duration-500 flex flex-col items-center group"
               >
-                <div className={`w-24 h-24 ${step.bg} rounded-full flex items-center justify-center mb-8 group-hover:scale-110 transition-transform`}>
-                  <step.icon className="w-10 h-10 text-zinc-900" />
+                <div className={`w-14 h-14 sm:w-20 sm:h-20 ${step.bg} rounded-full flex items-center justify-center mb-5 sm:mb-7 group-hover:scale-110 transition-transform shrink-0`}>
+                  <step.icon className="w-6 h-6 sm:w-9 sm:h-9 text-zinc-900" />
                 </div>
-                <span className="text-xs font-black text-[#C82021] mb-2">STEP 0{idx + 1}</span>
-                <h3 className="text-2xl font-bold tracking-tight">{step.title}</h3>
+                <span className="text-[10px] sm:text-xs font-black text-[#C82021] mb-1 sm:mb-2">STEP 0{idx + 1}</span>
+                <h3 className="text-lg sm:text-2xl font-bold tracking-tight">{step.title}</h3>
               </motion.div>
             ))}
           </div>
         </section>
 
         {/* FINAL CTA SECTION */}
-        <section className="px-6 lg:px-12 max-w-[1440px] mx-auto pb-40 relative z-30">
+        <section className="px-4 sm:px-6 lg:px-12 max-w-[1440px] mx-auto pb-24 sm:pb-40 relative z-30">
           <motion.div
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="relative bg-zinc-900 rounded-[5rem] p-16 md:p-32 text-center overflow-hidden shadow-2xl"
+            className="relative bg-zinc-900 rounded-[2.5rem] sm:rounded-[5rem] p-8 sm:p-16 md:p-32 text-center overflow-hidden shadow-2xl"
           >
             <div className="absolute inset-0 bg-black/20 pointer-events-none" />
-            <Zap className="w-16 h-16 text-[#C82021] mx-auto mb-10 animate-pulse relative z-10" />
-            <h2 className="text-4xl md:text-7xl font-bold text-white tracking-tight mb-8 relative z-10">
+            <Zap className="w-12 h-12 sm:w-16 sm:h-16 text-[#C82021] mx-auto mb-6 sm:mb-10 animate-pulse relative z-10" />
+            <h2 className="text-3xl sm:text-5xl md:text-7xl font-bold text-white tracking-tight mb-6 sm:mb-8 relative z-10">
               Built for clarity. <br /> Designed for scale.
             </h2>
-            <p className="text-zinc-400 text-xl md:text-2xl max-w-6xl mx-auto mb-12 relative z-10">
-              TATTVAM engineers clarity-driven brand ecosystems for trust, structure, and long-term growth, going beyond simple marketing delivery. <br></br>If your business has the product/capability but lacks a structured growth system, TATTVAM converts scattered effort into a focused digital ecosystem.
+            <p className="text-zinc-400 text-base sm:text-xl md:text-2xl max-w-6xl mx-auto mb-8 sm:mb-12 relative z-10">
+              TATTVAM engineers clarity-driven brand ecosystems for trust, structure, and long-term growth, going beyond simple marketing delivery. <br className="hidden sm:block" />If your business has the product/capability but lacks a structured growth system, TATTVAM converts scattered effort into a focused digital ecosystem.
             </p>
 
-            <div className="flex flex-wrap justify-center gap-6 relative z-40">
+            <div className="flex flex-wrap justify-center gap-4 sm:gap-6 relative z-40">
               <Link
                 to="/contact"
-                className="inline-block px-12 py-6 bg-[#C82021] text-white font-bold rounded-full hover:scale-110 transition-transform shadow-xl uppercase tracking-widest text-xs cursor-pointer pointer-events-auto"
+                className="inline-block px-8 sm:px-12 py-4 sm:py-6 bg-[#C82021] text-white font-bold rounded-full hover:scale-110 transition-transform shadow-xl uppercase tracking-widest text-[10px] sm:text-xs cursor-pointer pointer-events-auto"
               >
                 Book Strategy Call
               </Link>
               <Link
                 to="/contact"
-                className="inline-block px-12 py-6 bg-white text-zinc-900 font-bold rounded-full hover:bg-zinc-100 transition-all shadow-xl uppercase tracking-widest text-xs cursor-pointer pointer-events-auto"
+                className="inline-block px-8 sm:px-12 py-4 sm:py-6 bg-white text-zinc-900 font-bold rounded-full hover:bg-zinc-100 transition-all shadow-xl uppercase tracking-widest text-[10px] sm:text-xs cursor-pointer pointer-events-auto"
               >
                 Start a Project
               </Link>
